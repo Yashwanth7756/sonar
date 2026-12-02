@@ -2,7 +2,9 @@
 pipeline {
     agent any
 
-   
+           tools {
+    maven 'Maven-3'
+}
     stages {
 
         stage('Git Checkout') {
@@ -39,9 +41,6 @@ pipeline {
                 }
             }
         }
-        tools {
-    maven 'Maven-3'
-}
 
     }
 
