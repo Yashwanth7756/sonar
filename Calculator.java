@@ -5,6 +5,24 @@ public class Calculator {
         return a + b;
         
     }
+        public int addDuplicateOne(int a, int b) {
+        int result = a + b;
+        System.out.println("Adding " + a + " and " + b + " = " + result);
+        if (result > 1000) {
+            System.out.println("Large result warning");
+        }
+        return result;
+    }
+
+    // Duplicated block 2 (for SonarQube duplication detection)
+    public int addDuplicateTwo(int a, int b) {
+        int result = a + b;
+        System.out.println("Adding " + a + " and " + b + " = " + result);
+        if (result > 1000) {
+            System.out.println("Large result warning");
+        }
+        return result;
+    }
 
     public int subtract(int a, int b) {
         return a - b;
