@@ -33,11 +33,12 @@ pipeline {
 
         stage('Push Docker Image') {
             steps {
-                bat 'echo %DOCKER_CREDS_PSW% | "%DOCKER_EXE%" login -u %DOCKER_CREDS_USR% --password-stdin'
+                bat 'powershell -NoProfile -Command "$env:DOCKER_CREDS_PSW | & $env:DOCKER_EXE login -u $env:DOCKER_CREDS_USR --password-stdin"'
                 bat "\"%DOCKER_EXE%\" push ${DOCKER_IMAGE}:${BUILD_NUMBER}"
                 bat "\"%DOCKER_EXE%\" push ${DOCKER_IMAGE}:latest"
             }
         }
+
     }
 
     post {
