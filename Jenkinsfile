@@ -1,5 +1,8 @@
 pipeline {
     agent any
+        tools {
+        maven 'Maven-3.9'
+    }
 
     environment {
         DOCKER_IMAGE = 'yashwanth100/jenkins-java-app'
