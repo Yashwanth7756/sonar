@@ -1,17 +1,17 @@
 pipeline {
     agent any
-        tools {
+
+    tools {
         maven 'Maven-3.9'
     }
 
     environment {
         DOCKER_IMAGE = 'yashwanth100/jenkins-java-app'
-        DOCKER_CREDENTIALS = 'dockerhub-credentials'
+        DOCKER_CREDS = credentials('dockerhub-credentials')
         DOCKER_EXE   = 'C:\\Users\\Student-A\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe'
     }
 
     stages {
-
         stage('Checkout') {
             steps {
                 git branch: 'main',
@@ -27,37 +27,26 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                script {
-                    docker.build("${DOCKER_IMAGE}:${BUILD_NUMBER}")
-                }
+                bat "\"%DOCKER_EXE%\" build -t ${DOCKER_IMAGE}:${BUILD_NUMBER} -t ${DOCKER_IMAGE}:latest ."
             }
         }
 
         stage('Push Docker Image') {
             steps {
-                script {
-                    docker.withRegistry(
-                        'https://index.docker.io/v1/',
-                        DOCKER_CREDENTIALS
-                    ) {
-                        docker.image(
-                            "${DOCKER_IMAGE}:${BUILD_NUMBER}"
-                        ).push()
-
-                        docker.image(
-                            "${DOCKER_IMAGE}:${BUILD_NUMBER}"
-                        ).push('latest')
-                    }
-                }
+                bat 'echo %DOCKER_CREDS_PSW% | "%DOCKER_EXE%" login -u %DOCKER_CREDS_USR% --password-stdin'
+                bat "\"%DOCKER_EXE%\" push ${DOCKER_IMAGE}:${BUILD_NUMBER}"
+                bat "\"%DOCKER_EXE%\" push ${DOCKER_IMAGE}:latest"
             }
         }
     }
 
     post {
+        always {
+            bat '"%DOCKER_EXE%" logout'
+        }
         success {
             echo 'Docker image successfully pushed to Docker Hub!'
         }
-
         failure {
             echo 'Pipeline execution failed!'
         }
