@@ -7,6 +7,7 @@ pipeline {
     environment {
         DOCKER_IMAGE = 'yashwanth100/jenkins-java-app'
         DOCKER_CREDENTIALS = 'dockerhub-credentials'
+        DOCKER_EXE   = 'C:\\Users\\Student-A\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe'
     }
 
     stages {
